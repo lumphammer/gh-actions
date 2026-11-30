@@ -11,12 +11,7 @@ export function isNonEmptyString(value: any): boolean {
 }
 
 function isParseableUrl(url: string): boolean {
-  try {
-    void new URL(url);
-    return true;
-  } catch {
-    return false;
-  }
+  return URL.canParse(url);
 }
 
 function isHttpsUrl(url: string): boolean {

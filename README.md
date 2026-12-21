@@ -49,6 +49,10 @@ jobs:
 
 Where `XXXXX` is the SHA or tag of the commit that you want to use and `xxx-xxx-xxx` is the ID of your FVTT package.
 
+## Checking generated files
+
+If your repo commits generated files, add a `check:generated` script to `package.json` which fails if they're out of date. The workflow runs it before the typecheck, and skips it if there's no such script.
+
 ## Publishing to Foundry
 
 If your package is published to Foundry, you can set `foundry_package_release` to `true` to have it auto-published when you push a new full release tag.

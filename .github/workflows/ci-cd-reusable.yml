@@ -222,6 +222,11 @@ jobs:
           do_space_name: ${{ inputs.do_space_name }}
           do_space_region: ${{ inputs.do_space_region }}
 
+      # Only for repos with a `check:generated` script. Before the typecheck,
+      # because out of date generated types can cause confusing type errors.
+      - name: Check generated files
+        run: pnpm run --if-present check:generated
+
       - name: Typecheck
         run: pnpm run typecheck
 
